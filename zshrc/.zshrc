@@ -114,7 +114,6 @@ fi
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-eval "$(starship init zsh)"
 
 [[ ! -f ~/.nvm/nvm.sh ]] || source ~/.nvm/nvm.sh
 POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
