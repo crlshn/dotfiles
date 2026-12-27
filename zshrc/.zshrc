@@ -117,3 +117,19 @@ fi
 
 [[ ! -f ~/.nvm/nvm.sh ]] || source ~/.nvm/nvm.sh
 POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
+
+# pnpm
+export PNPM_HOME="$HOME/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm 11+ puts global binaries in $PNPM_HOME/bin (2026-11-30)
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+# sentry
+fpath=("$HOME/.local/share/zsh/site-functions" $fpath); if [[ -o interactive ]]; then if ! (( $+functions[compdef] )); then autoload -Uz compinit; compinit; fi; autoload -Uz _sentry; compdef _sentry sentry; fi
